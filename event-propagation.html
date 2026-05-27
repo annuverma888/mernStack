@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+        }
+        .child1,
+        .child2,
+        .child3,
+        .child4,
+        .child5{
+            height: 80%;
+            width: 80%;
+        }
+        .main,
+        .child2,
+        .child4{
+            background-color: goldenrod;
+        }
+        .child1,
+        .child3,
+        .child5{
+            background-color: blueviolet;
+        }
+        .main,
+        .child1,
+        .child2,
+        .child3,
+        .child4,
+        .child5{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="main">
+        <div class="child5">
+            <div class="child4">
+                <div class="child3">
+                    <div class="child2">
+                        <div class="child1"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.querySelector(".main").addEventListener("click",() => alert("Main Div Event is called"))
+        document.querySelector(".child1").addEventListener("click",() => alert("child1 Div Event is called"))
+        document.querySelector(".child2").addEventListener("click",() => alert("child2 Div Event is called"))
+        document.querySelector(".child3").addEventListener("click",() => alert("child3 Div Event is called"))
+        document.querySelector(".child4").addEventListener("click",() => alert("child4 Div Event is called"))
+        document.querySelector(".child5").addEventListener("click",() => alert("child5 Div Event is called"))
+    </script>
+</body>
+</html>

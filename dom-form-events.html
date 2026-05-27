@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dom-form-events</title>
+</head>
+
+<body>
+    <div class="main">
+        <div class="center">
+            <h3>DOM FORM EVENTS</h3>
+            <h3 id="hname">Full Name :</h3>
+            <h3 id="hemail">Email Address :</h3>
+            <h3 id="hphone"> Phone Number :</h3>
+            <h3 id="hdesignation">Designation :</h3>
+            <h3 id="hsalary">Salary :</h3>
+            <h3 id="hcity">City Name :</h3>
+            <h3 id="hstate">State Name :</h3>
+            <!-- <form onsubmit ="postData();return false"> -->
+            <!-- ye js me lagate hai taki submit krne ke baad data erase na ho to return false laga dete -->
+            <form onsubmit="postData(event)">
+                <input type="text" id="name" required placeholder="Full Name" onfocus="fun1(event)" onblur="fun2(event)"
+                    onchange="fun3(event)">
+            </form>
+            <form onsubmit="postData(event)">
+                <input type="text" id="email" required placeholder="Email Address" onfocus="fun1(event)"
+                    onblur="fun2(event)" onchange="fun3(event)">
+            </form>
+            <form onsubmit="postData(event)">
+                <input type="text" id="phone" required placeholder="Phone Number" onfocus="fun1(event)"
+                    onblur="fun2(event)" onchange="fun3(event)">
+            </form>
+            <form onsubmit="postData(event)">
+                <input type="text" id="designation" required placeholder="Designation" onfocus="fun1(event)"
+                    onblur="fun2(event)" onchange="fun3(event)">
+            </form>
+            <form onsubmit="postData(event)">
+                <input type="text" id="salary" required placeholder="Salary " onfocus="fun1(event)"
+                    onblur="fun2(event)" onchange="fun3(event)">
+            </form>
+            <form onsubmit="postData(event)">
+                <input type="text" id="city" required placeholder="City Name" onfocus="fun1(event)" onblur="fun2(event)"
+                    onchange="fun3(event)">
+            </form>
+            <form onsubmit="postData(event)">
+                <input type="text" id="state" required placeholder="State Name" onfocus="fun1(event)"
+                    onblur="fun2(event)" onchange="fun3(event)">
+                <button type="submit">Submit</button>
+            </form>
+        </div>
+    </div>
+    <script>
+        function fun1(event) {
+            event.target.style.backgroundColor = "pink"
+        }
+        function fun2(event) {
+            event.target.style.backgroundColor = "lightgray"
+            event.target.style.Color = "white"
+        }
+        function fun3(event) {
+            let input = event.target
+            let heading = document.getElementById(`h${input.id}`)
+            heading.innerHTML = `${input.placeholder} : ${input.value}`
+        }
+
+        // function postData(){
+        function postdata(event) {
+            event.preventDefault() // ye react me lagate hai taki submit krne ke baad data erase na ho to preventDefault  laga dete -->
+            alert(`
+            Name                   : ${document.getElementBYId("name").value}
+            Email                  : ${document.getElementBYId("email").value}
+            Phone                  : ${document.getElementBYId("phone").value}
+            Designation            : ${document.getElementBYId("designation").value}
+            Salary                 : ${document.getElementBYId("salary").value}
+            City                   : ${document.getElementBYId("city").value}
+            State                  : ${document.getElementBYId("state").value}
+                       
+            `)
+        }
+    </script>
+</body>
+
+</html>
